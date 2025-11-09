@@ -2,16 +2,19 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\AttendanceLink;
+use Illuminate\Support\Str;
 
 class AttendanceLinkSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        //
+        AttendanceLink::create([
+            'meeting_id' => 1,
+            'token' => Str::random(64),
+            'expired_at' => now()->addDays(3),
+            'is_active' => true,
+        ]);
     }
 }
