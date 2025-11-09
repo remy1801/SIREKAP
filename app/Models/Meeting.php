@@ -4,9 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Meeting extends Model
 {
@@ -23,44 +20,44 @@ class Meeting extends Model
         'created_by',
     ];
 
-    // Relasi ke User (pembuat rapat)
-    public function creator(): BelongsTo
+    // 🔹 Pembuat rapat (user)
+    public function creator()
     {
         return $this->belongsTo(User::class, 'created_by');
     }
 
-    // Relasi ke Attendance (peserta)
-    public function attendances(): HasMany
+    // 🔹 Peserta rapat (attendance)
+    public function attendances()
     {
         return $this->hasMany(Attendance::class);
     }
 
-    // Relasi ke file undangan
-    public function invitationFile(): HasOne
+    // 🔹 File undangan
+    public function invitationFile()
     {
         return $this->hasOne(MeetingInvitationFile::class);
     }
 
-    // Relasi ke link kehadiran
-    public function attendanceLink(): HasOne
+    // 🔹 Link kehadiran
+    public function attendanceLink()
     {
         return $this->hasOne(AttendanceLink::class);
     }
 
-    // Relasi ke notulen
-    public function minute(): HasOne
+    // 🔹 Notulen rapat
+    public function minute()
     {
         return $this->hasOne(Minute::class);
     }
 
-    // Relasi ke dokumen rapat
-    public function documents(): HasMany
+    // 🔹 Dokumen tambahan rapat
+    public function documents()
     {
         return $this->hasMany(MeetingDocument::class);
     }
 
-    // Relasi ke laporan rapat
-    public function report(): HasOne
+    // 🔹 Laporan hasil rapat
+    public function report()
     {
         return $this->hasOne(MeetingReport::class);
     }

@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class MeetingDocument extends Model
 {
@@ -18,12 +17,12 @@ class MeetingDocument extends Model
         'uploaded_at',
     ];
 
-    public function meeting(): BelongsTo
+    public function meeting()
     {
         return $this->belongsTo(Meeting::class);
     }
 
-    public function uploader(): BelongsTo
+    public function uploader()
     {
         return $this->belongsTo(User::class, 'uploaded_by');
     }

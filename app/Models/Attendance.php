@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Attendance extends Model
 {
@@ -18,12 +17,12 @@ class Attendance extends Model
         'keterangan',
     ];
 
-    public function meeting(): BelongsTo
+    public function meeting()
     {
         return $this->belongsTo(Meeting::class);
     }
 
-    public function user(): BelongsTo
+    public function user()
     {
         return $this->belongsTo(User::class);
     }

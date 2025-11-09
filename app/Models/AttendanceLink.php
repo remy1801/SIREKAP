@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class AttendanceLink extends Model
 {
@@ -22,7 +21,7 @@ class AttendanceLink extends Model
         'expired_at' => 'datetime',
     ];
 
-    public function meeting(): BelongsTo
+    public function meeting()
     {
         return $this->belongsTo(Meeting::class);
     }

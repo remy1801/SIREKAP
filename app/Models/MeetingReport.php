@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class MeetingReport extends Model
 {
@@ -17,12 +16,12 @@ class MeetingReport extends Model
         'generated_at',
     ];
 
-    public function meeting(): BelongsTo
+    public function meeting()
     {
         return $this->belongsTo(Meeting::class);
     }
 
-    public function generator(): BelongsTo
+    public function generator()
     {
         return $this->belongsTo(User::class, 'generated_by');
     }

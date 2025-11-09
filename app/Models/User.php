@@ -23,34 +23,25 @@ class User extends Authenticatable
         'remember_token',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'password' => 'hashed',
-        ];
-    }
-
-    public function getAuthIdentifierName()
-    {
-        return 'nip';
-    }
-
-    // 🔹 Relasi-relasi model
+    // 🔹 User membuat banyak meeting
     public function meetings()
     {
         return $this->hasMany(Meeting::class, 'created_by');
     }
 
+    // 🔹 User memiliki banyak kehadiran
     public function attendances()
     {
         return $this->hasMany(Attendance::class);
     }
 
+    // 🔹 File undangan yang dihasilkan user
     public function generatedInvitations()
     {
         return $this->hasMany(MeetingInvitationFile::class, 'generated_by');
     }
 
+    // 🔹 File notulen, dokumen, laporan yang diupload user
     public function uploadedMinutes()
     {
         return $this->hasMany(Minute::class, 'uploaded_by');
