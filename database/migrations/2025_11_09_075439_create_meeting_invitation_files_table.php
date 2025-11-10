@@ -11,20 +11,18 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('attendance', function (Blueprint $table) {
+        Schema::create('meeting_invitation_files', function (Blueprint $table) {
             $table->id();
             $table->foreignId('meeting_id')
                 ->constrained('meetings')
                 ->onDelete('cascade');
-            $table->foreignId('user_id')
+            $table->string('file_path', 255);
+            $table->foreignId('generated_by')
+                ->nullable()
                 ->constrained('users')
-                ->onDelete('cascade');
-            $table->dateTime('waktu_hadir');
-            $table->enum('status', ['hadir', 'tidak hadir', 'izin']);
-            $table->string('keterangan', 255)->nullable();
+                ->nullOnDelete();
+            $table->timestamp('generated_at')->nullable();
             $table->timestamps();
-
-            $table->unique(['meeting_id', 'user_id'], 'unique_attendance');
         });
     }
 
@@ -33,6 +31,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('attendance');
+        Schema::dropIfExists('meeting_invitation_files');
     }
 };
