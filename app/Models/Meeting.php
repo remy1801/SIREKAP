@@ -20,43 +20,43 @@ class Meeting extends Model
         'created_by',
     ];
 
-    // 🔹 Pembuat rapat (user)
+    // Pembuat rapat (user)
     public function creator()
     {
         return $this->belongsTo(User::class, 'created_by');
     }
 
-    // 🔹 Peserta rapat (attendance)
+    // Peserta rapat (attendance)
     public function attendances()
     {
         return $this->hasMany(Attendance::class);
     }
 
-    // 🔹 File undangan
+    // File undangan
     public function invitationFile()
     {
         return $this->hasOne(MeetingInvitationFile::class);
     }
 
-    // 🔹 Link kehadiran
+    // Link kehadiran
     public function attendanceLink()
     {
         return $this->hasOne(AttendanceLink::class);
     }
 
-    // 🔹 Notulen rapat
+    // Notulen rapat
     public function minute()
     {
         return $this->hasOne(Minute::class);
     }
 
-    // 🔹 Dokumen tambahan rapat
+    // Dokumen tambahan rapat
     public function documents()
     {
         return $this->hasMany(MeetingDocument::class);
     }
 
-    // 🔹 Laporan hasil rapat
+    // Laporan hasil rapat
     public function report()
     {
         return $this->hasOne(MeetingReport::class);

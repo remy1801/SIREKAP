@@ -23,25 +23,25 @@ class User extends Authenticatable
         'remember_token',
     ];
 
-    // 🔹 User membuat banyak meeting
+    // User membuat banyak meeting
     public function meetings()
     {
         return $this->hasMany(Meeting::class, 'created_by');
     }
 
-    // 🔹 User memiliki banyak kehadiran
+    // User memiliki banyak kehadiran
     public function attendances()
     {
         return $this->hasMany(Attendance::class);
     }
 
-    // 🔹 File undangan yang dihasilkan user
+    // File undangan yang dihasilkan user
     public function generatedInvitations()
     {
         return $this->hasMany(MeetingInvitationFile::class, 'generated_by');
     }
 
-    // 🔹 File notulen, dokumen, laporan yang diupload user
+    // File notulen, dokumen, laporan yang diupload user
     public function uploadedMinutes()
     {
         return $this->hasMany(Minute::class, 'uploaded_by');
@@ -56,4 +56,10 @@ class User extends Authenticatable
     {
         return $this->hasMany(MeetingReport::class, 'generated_by');
     }
+
+    public function getAuthIdentifierName()
+    {
+        return 'nip';
+    }
+
 }
