@@ -14,7 +14,7 @@ class User extends Authenticatable
         'nip',
         'nama',
         'jabatan',
-        'role',
+        'role_id',
         'password',
     ];
 
@@ -61,5 +61,17 @@ class User extends Authenticatable
     {
         return 'nip';
     }
+
+    public function role()
+    {
+    return $this->belongsTo(Role::class);
+    }
+
+    // contoh: helper untuk cek role
+    public function isRole(string $roleName): bool
+    {
+        return $this->role?->name === $roleName;
+    }
+
 
 }

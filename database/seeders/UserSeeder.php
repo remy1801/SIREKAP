@@ -6,6 +6,7 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
+use App\Models\Role;
 
 class UserSeeder extends Seeder
 {
@@ -14,21 +15,25 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
+        $adminRole = Role::where('name', 'admin')->first();
+
         // Admin default
         User::create([
             'nip' => '198700112022011001',
             'nama' => 'Admin Utama',
             'jabatan' => 'Administrator Sistem',
-            'role' => 'admin',
+            'role_id' => $adminRole?->id,
             'password' => Hash::make('admin123'),
         ]);
+
+        $staffRole = Role::where('name', 'staff')->first();
 
         // Contoh user biasa
         User::create([
             'nip' => '200102062025061010',
             'nama' => 'Riza Dianil Iman',
             'jabatan' => 'Penata Kelola Sistem dan TI',
-            'role' => 'user',
+            'role_id' => $staffRole?->id,
             'password' => Hash::make('password123'),
         ]);
 
@@ -36,7 +41,7 @@ class UserSeeder extends Seeder
             'nip' => '199000112022011003',
             'nama' => 'Ahmad Iqbal',
             'jabatan' => 'Dokumentalis Hukum',
-            'role' => 'user',
+            'role_id' => $staffRole?->id,
             'password' => Hash::make('password123'),
         ]);
     }
