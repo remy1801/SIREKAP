@@ -17,12 +17,5 @@ class AttendanceSeeder extends Seeder
             'keterangan' => 'Hadir tepat waktu',
         ]);
 
-        Attendance::create([
-            'meeting_id' => 1,
-            'user_id' => 3,
-            'waktu_hadir' => now(),
-            'status' => 'izin',
-            'keterangan' => 'Izin dinas luar',
-        ]);
     }
 }

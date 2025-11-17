@@ -67,10 +67,14 @@ class User extends Authenticatable
     return $this->belongsTo(Role::class);
     }
 
-    // contoh: helper untuk cek role
-    public function isRole(string $roleName): bool
+    public function isAdmin(): bool
     {
-        return $this->role?->name === $roleName;
+        return $this->role && $this->role->name === 'admin';
+    }
+
+    public function isUser(): bool
+    {
+    return $this->role && $this->role->name === 'user';
     }
 
 

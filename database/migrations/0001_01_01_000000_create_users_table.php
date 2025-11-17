@@ -16,7 +16,6 @@ return new class extends Migration
             $table->string('nip', 30)->unique();
             $table->string('nama', 100);
             $table->string('jabatan', 100);
-            $table->enum('role', ['admin', 'user'])->default('user');
             $table->string('password');
             $table->rememberToken();
             $table->timestamps();

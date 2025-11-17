@@ -18,7 +18,7 @@ class UserSeeder extends Seeder
         $adminRole = Role::where('name', 'admin')->first();
 
         // Admin default
-        User::create([
+        User::firstOrCreate([
             'nip' => '198700112022011001',
             'nama' => 'Admin Utama',
             'jabatan' => 'Administrator Sistem',
@@ -26,23 +26,24 @@ class UserSeeder extends Seeder
             'password' => Hash::make('admin123'),
         ]);
 
-        $staffRole = Role::where('name', 'staff')->first();
+        $userRole = Role::where('name', 'user')->first();
 
         // Contoh user biasa
-        User::create([
+        User::firstOrCreate([
             'nip' => '200102062025061010',
             'nama' => 'Riza Dianil Iman',
             'jabatan' => 'Penata Kelola Sistem dan TI',
-            'role_id' => $staffRole?->id,
+            'role_id' => $userRole?->id,
             'password' => Hash::make('password123'),
         ]);
 
-        User::create([
-            'nip' => '199000112022011003',
+        User::firstOrCreate([
+            'nip' => '199902062012345678',
             'nama' => 'Ahmad Iqbal',
             'jabatan' => 'Dokumentalis Hukum',
-            'role_id' => $staffRole?->id,
+            'role_id' => $userRole?->id,
             'password' => Hash::make('password123'),
         ]);
+
     }
 }

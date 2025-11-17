@@ -15,12 +15,14 @@ class RoleSeeder extends Seeder
     {
         $roles = [
             ['name' => 'admin', 'display_name' => 'Administrator'],
-            ['name' => 'staff', 'display_name' => 'Staff'],
-            ['name' => 'pimpinan', 'display_name' => 'Pimpinan'],
+            ['name' => 'user', 'display_name' => 'Peserta'],
         ];
 
-        foreach ($roles as $r) {
-            Role::firstOrCreate(['name' => $r['name']], $r);
+        foreach ($roles as $role) {
+            Role::firstOrCreate(
+                ['name' => $role['name']],
+                ['display_name' => $role['display_name']]
+            );
         }
     }
 }
