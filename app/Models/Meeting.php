@@ -20,6 +20,10 @@ class Meeting extends Model
         'created_by',
     ];
 
+    protected $casts = [
+        'tanggal' => 'date'
+    ];
+
     // Pembuat rapat (user)
     public function creator()
     {

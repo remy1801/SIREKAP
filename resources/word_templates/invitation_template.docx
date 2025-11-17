@@ -1,0 +1,7 @@
+Nomor Surat: ${nomor_surat}
+Sifat: ${sifat}
+Lampiran: ${lampiran}
+Agenda: ${judul}
+Tanggal: ${tanggal}
+Waktu: ${waktu}
+Tempat: ${tempat}
