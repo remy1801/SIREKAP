@@ -51,9 +51,39 @@
 
     <p>Nomor: {{ $meeting->nomor_surat }}</p>
 
-    <p>Kepada Yth:<br>
-       .........................................................<br>
-       di Tempat</p>
+    <p>Kepada Yth:</p>
+
+    @php
+        // ambil daftar audience dari kolom JSON atau dari relasi (jika ada)
+        $audienceList = [];
+
+        if (!empty($meeting->audience) && is_array($meeting->audience)) {
+            $audienceList = $meeting->audience;
+        } elseif (isset($meeting->audiences) && $meeting->audiences !== null) {
+        // kalau relasi collection (mis. pivot dengan nama/label), ambil nama/labelnya
+            try {
+                if (method_exists($meeting->audiences, 'pluck')) {
+                    $audienceList = $meeting->audiences->pluck('name')->toArray();
+                }
+            } catch (\Throwable $e) {
+                // fallback: biarkan kosong
+                $audienceList = [];
+            }
+        }
+    @endphp
+
+    @if(count($audienceList) > 0)
+        <ul style="margin-left: 20px; margin-top: -10px;">
+            @foreach($audienceList as $aud)
+                <li>{{ $aud }}</li>
+            @endforeach
+        </ul>
+    @else
+        <p>.........................................................</p>
+    @endif
+
+    <p>di Tempat</p>
+
 
     <p>Dengan hormat,</p>
 

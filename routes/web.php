@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\MeetingController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AudienceController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -38,6 +39,10 @@ Route::middleware('auth')->group(function () {
     // CRUD STANDARD (DILETAKKAN PALING BAWAH)
     // ======================================
     Route::resource('meetings', MeetingController::class)->middleware('auth');
+
+    // Untuk Audience
+    Route::get('/audiences', [AudienceController::class, 'index'])->name('audiences.index'); // returns JSON list
+    Route::post('/audiences', [AudienceController::class, 'store'])->name('audiences.store'); // create suggestion
 });
 
 require __DIR__.'/auth.php';

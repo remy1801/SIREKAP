@@ -18,10 +18,12 @@ class Meeting extends Model
         'tanggal',
         'waktu_mulai',
         'created_by',
+        'audience',
     ];
 
     protected $casts = [
-        'tanggal' => 'date'
+        'tanggal' => 'date',
+        'audience' => 'array',
     ];
 
     // Pembuat rapat (user)

@@ -18,6 +18,16 @@
                 <tr><th class="border px-3 py-2 bg-gray-100">Tempat</th><td class="border px-3 py-2">{{ $meeting->tempat }}</td></tr>
                 <tr><th class="border px-3 py-2 bg-gray-100">Sifat</th><td class="border px-3 py-2">{{ $meeting->sifat }}</td></tr>
                 <tr><th class="border px-3 py-2 bg-gray-100">Lampiran</th><td class="border px-3 py-2">{{ $meeting->lampiran ?? '-' }}</td></tr>
+                <tr>
+                    <th class="border px-3 py-2 bg-gray-100">Audiences</th>
+                    <td class="border px-3 py-2">
+                        @if(!empty($meeting->audiences))
+                            {{ implode(', ', $meeting->audiences) }}
+                        @else
+                            -
+                        @endif
+                    </td>
+                </tr>
             </table>
 
             <div class="mt-6 space-x-2">

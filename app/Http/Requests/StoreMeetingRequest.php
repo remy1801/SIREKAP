@@ -21,6 +21,7 @@ class StoreMeetingRequest extends FormRequest
             'tempat'       => 'required|string|max:100',
             'tanggal'      => 'required|date',
             'waktu_mulai'  => 'required',
+            'audience'     => ['nullable', 'string'],
         ];
     }
 }
