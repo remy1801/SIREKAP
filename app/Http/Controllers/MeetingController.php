@@ -26,7 +26,7 @@ class MeetingController extends Controller
     public function store(StoreMeetingRequest $request)
     {
         $data = $request->validated();
-        $data['created_by'] = Auth::id();
+        $data['created_by'] = Auth::user()->id;
 
         $meeting = Meeting::create($data);
 
