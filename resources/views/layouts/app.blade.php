@@ -13,8 +13,21 @@
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+        <script>
+        // Detect saved theme (dark/light)
+        if (
+            localStorage.theme === 'dark' ||
+            (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        ) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+        </script>
+
     </head>
-    <body class="font-sans antialiased">
+    <body class="font-sans antialiased bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-200">
         <div class="min-h-screen bg-gray-100 dark:bg-gray-900">
             @include('layouts.navigation')
 
@@ -32,5 +45,40 @@
                 {{ $slot }}
             </main>
         </div>
+        
+        <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const btn = document.getElementById("theme-toggle");
+            if (!btn) return;
+
+            const html = document.documentElement;
+            const lightIcon = document.getElementById("theme-toggle-light-icon");
+            const darkIcon  = document.getElementById("theme-toggle-dark-icon");
+
+            function updateIcons() {
+                if (html.classList.contains("dark")) {
+                    lightIcon.classList.remove("hidden");
+                    darkIcon.classList.add("hidden");
+                } else {
+                    lightIcon.classList.add("hidden");
+                    darkIcon.classList.remove("hidden");
+                }
+            }
+
+            updateIcons();
+
+            btn.addEventListener("click", function () {
+                html.classList.toggle("dark");
+
+                if (html.classList.contains("dark")) {
+                    localStorage.setItem("theme", "dark");
+                } else {
+                    localStorage.setItem("theme", "light");
+                }
+
+                updateIcons();
+            });
+        });
+        </script>
     </body>
 </html>
