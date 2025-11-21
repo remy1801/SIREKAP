@@ -7,22 +7,74 @@
 
     <div class="py-6 max-w-4xl mx-auto sm:px-6 lg:px-8">
 
-        <div class="bg-white shadow-md rounded-lg p-6">
+        <div class="bg-white dark:bg-gray-900 shadow-md rounded-lg p-6 border border-gray-200 dark:border-gray-700">
 
-            <h3 class="text-xl font-semibold mb-4">{{ $meeting->judul }}</h3>
+            <h3 class="text-xl font-semibold mb-4 text-gray-800 dark:text-gray-200">
+                {{ $meeting->judul }}
+            </h3>
 
-            <table class="min-w-full text-sm border border-gray-300">
-                <tr><th class="border px-3 py-2 bg-gray-100">Nomor Surat</th><td class="border px-3 py-2">{{ $meeting->nomor_surat }}</td></tr>
-                <tr><th class="border px-3 py-2 bg-gray-100">Tanggal</th><td class="border px-3 py-2">{{ $meeting->tanggal }}</td></tr>
-                <tr><th class="border px-3 py-2 bg-gray-100">Waktu</th><td class="border px-3 py-2">{{ $meeting->waktu_mulai }}</td></tr>
-                <tr><th class="border px-3 py-2 bg-gray-100">Tempat</th><td class="border px-3 py-2">{{ $meeting->tempat }}</td></tr>
-                <tr><th class="border px-3 py-2 bg-gray-100">Sifat</th><td class="border px-3 py-2">{{ $meeting->sifat }}</td></tr>
-                <tr><th class="border px-3 py-2 bg-gray-100">Lampiran</th><td class="border px-3 py-2">{{ $meeting->lampiran ?? '-' }}</td></tr>
-                <tr>
-                    <th class="border px-3 py-2 bg-gray-100">Audiences</th>
-                    <td class="border px-3 py-2">
-                        @if(!empty($meeting->audiences))
-                            {{ implode(', ', $meeting->audiences) }}
+            <table class="min-w-full text-sm border border-gray-300 dark:border-gray-700 rounded overflow-hidden">
+                <tr class="bg-gray-100 dark:bg-gray-800">
+                    <th class="border border-gray-300 dark:border-gray-700 px-3 py-2 text-gray-700 dark:text-gray-200">
+                        Nomor Surat
+                    </th>
+                    <td class="border border-gray-300 dark:border-gray-700 px-3 py-2">
+                        {{ $meeting->nomor_surat }}
+                    </td>
+                </tr>
+
+                <tr class="bg-gray-50 dark:bg-gray-900">
+                    <th class="border border-gray-300 dark:border-gray-700 px-3 py-2 text-gray-700 dark:text-gray-200">
+                        Tanggal
+                    </th>
+                    <td class="border border-gray-300 dark:border-gray-700 px-3 py-2">
+                        {{ \Carbon\Carbon::parse($meeting->tanggal)->translatedFormat('d F Y') }}
+                    </td>
+                </tr>
+
+                <tr class="bg-gray-100 dark:bg-gray-800">
+                    <th class="border border-gray-300 dark:border-gray-700 px-3 py-2 text-gray-700 dark:text-gray-200">
+                        Waktu
+                    </th>
+                    <td class="border border-gray-300 dark:border-gray-700 px-3 py-2">
+                        {{ $meeting->waktu_mulai }}
+                    </td>
+                </tr>
+
+                <tr class="bg-gray-50 dark:bg-gray-900">
+                    <th class="border border-gray-300 dark:border-gray-700 px-3 py-2 text-gray-700 dark:text-gray-200">
+                        Tempat
+                    </th>
+                    <td class="border border-gray-300 dark:border-gray-700 px-3 py-2">
+                        {{ $meeting->tempat }}
+                    </td>
+                </tr>
+
+                <tr class="bg-gray-100 dark:bg-gray-800">
+                    <th class="border border-gray-300 dark:border-gray-700 px-3 py-2 text-gray-700 dark:text-gray-200">
+                        Sifat
+                    </th>
+                    <td class="border border-gray-300 dark:border-gray-700 px-3 py-2">
+                        {{ $meeting->sifat }}
+                    </td>
+                </tr>
+
+                <tr class="bg-gray-50 dark:bg-gray-900">
+                    <th class="border border-gray-300 dark:border-gray-700 px-3 py-2 text-gray-700 dark:text-gray-200">
+                        Lampiran
+                    </th>
+                    <td class="border border-gray-300 dark:border-gray-700 px-3 py-2">
+                        {{ $meeting->lampiran ?? '-' }}
+                    </td>
+                </tr>
+
+                <tr class="bg-gray-100 dark:bg-gray-800">
+                    <th class="border border-gray-300 dark:border-gray-700 px-3 py-2 text-gray-700 dark:text-gray-200">
+                        Ditujukan Kepada
+                    </th>
+                    <td class="border border-gray-300 dark:border-gray-700 px-3 py-2">
+                        @if(!empty($meeting->audience))
+                            {{ implode(', ', $meeting->audience) }}
                         @else
                             -
                         @endif
@@ -30,19 +82,26 @@
                 </tr>
             </table>
 
-            <div class="mt-6 space-x-2">
+            <div class="mt-6 flex flex-wrap gap-2">
                 <a href="{{ route('meetings.preview', $meeting) }}"
-                   class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Preview Undangan</a>
+                   class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition">
+                   Preview Undangan
+                </a>
 
                 <a href="{{ route('meetings.pdf', $meeting) }}"
-                   class="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700">Export PDF</a>
+                   class="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 transition">
+                   Export PDF
+                </a>
 
                 <a href="{{ route('meetings.word', $meeting) }}"
-                   class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700">Export Word</a>
+                   class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700 transition">
+                   Export Word
+                </a>
             </div>
 
             <div class="mt-4">
-                <a href="{{ route('meetings.index') }}" class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400">
+                <a href="{{ route('meetings.index') }}"
+                   class="px-4 py-2 bg-gray-300 dark:bg-gray-700 dark:text-gray-200 rounded hover:bg-gray-400 dark:hover:bg-gray-600 transition">
                     Kembali
                 </a>
             </div>
