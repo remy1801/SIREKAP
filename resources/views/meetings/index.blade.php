@@ -47,6 +47,11 @@
                                    Detail
                                 </a>
 
+                                <a href="{{ route('minutes.show', $meeting) }}"
+                                    class="px-3 py-1 rounded bg-purple-600 text-white hover:bg-purple-700 text-xs transition">
+                                    Notulen
+                                </a>
+
                                 <a href="{{ route('meetings.edit', $meeting) }}"
                                    class="px-3 py-1 rounded bg-yellow-500 text-black hover:bg-yellow-600 text-xs transition">
                                    Edit

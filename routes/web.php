@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\MeetingController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AudienceController;
+use App\Http\Controllers\MinuteController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -43,6 +44,14 @@ Route::middleware('auth')->group(function () {
     // Untuk Audience
     Route::get('/audiences', [AudienceController::class, 'index'])->name('audiences.index'); // returns JSON list
     Route::post('/audiences', [AudienceController::class, 'store'])->name('audiences.store'); // create suggestion
+
+    // Minutes (Notulen)
+    Route::get('/meetings/{meeting}/minutes', [MinuteController::class, 'show'])->name('minutes.show');
+    Route::get('/meetings/{meeting}/minutes/create', [MinuteController::class, 'create'])->name('minutes.create');
+    Route::post('/meetings/{meeting}/minutes', [MinuteController::class, 'store'])->name('minutes.store');
+    Route::get('/meetings/{meeting}/minutes/edit', [MinuteController::class, 'edit'])->name('minutes.edit');
+    Route::put('/meetings/{meeting}/minutes', [MinuteController::class, 'update'])->name('minutes.update');
+
 });
 
 require __DIR__.'/auth.php';
