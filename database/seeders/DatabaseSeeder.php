@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
             RoleSeeder::class,
             UserSeeder::class,
             MeetingSeeder::class,
+            AudienceSeeder::class,
             AttendanceSeeder::class,
             MeetingInvitationFileSeeder::class,
             AttendanceLinkSeeder::class,
