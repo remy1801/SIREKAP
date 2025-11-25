@@ -8,6 +8,7 @@ use App\Http\Controllers\MinuteController;
 use App\Http\Controllers\MeetingPhotoController;
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\AdminAttendanceController;
+use App\Http\Controllers\MeetingReportController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -80,6 +81,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/meetings/{meeting}/attendance', [AdminAttendanceController::class, 'rekap'])
         ->name('admin.attendance.rekap')
         ->middleware(['auth']);
+    
+    // Rekap Laporan Akhir
+    Route::get('/meetings/{meeting}/report', 
+        [MeetingReportController::class, 'generate']
+    )->name('reports.generate');
+
 
 
 });

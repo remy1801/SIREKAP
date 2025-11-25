@@ -57,6 +57,12 @@
                                     Absensi
                                 </a>
 
+                                <a href="{{ route('reports.generate', $meeting->id) }}"
+                                    class="px-3 py-1 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm">
+                                    Laporan
+                                </a>
+
+
                                 <a href="{{ route('meetings.edit', $meeting) }}"
                                    class="px-3 py-1 rounded bg-yellow-500 text-black hover:bg-yellow-600 text-xs transition">
                                    Edit
