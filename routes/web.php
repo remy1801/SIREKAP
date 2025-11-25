@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AudienceController;
 use App\Http\Controllers\MinuteController;
 use App\Http\Controllers\MeetingPhotoController;
+use App\Http\Controllers\AttendanceController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -59,8 +60,20 @@ Route::middleware('auth')->group(function () {
 
     Route::delete('/meetings/photos/{photo}', [MeetingPhotoController::class, 'destroy'])
         ->name('meetings.photos.destroy');
+    
+    // Link token → redirect login jika belum login
+    Route::get('/absensi/{token}', [AttendanceController::class, 'handleToken'])
+        ->name('attendance.token');
 
+    // Halaman form absensi (setelah login)
+    Route::get('/meetings/{meeting}/absensi', [AttendanceController::class, 'showForm'])
+        ->middleware('auth')
+        ->name('attendance.form');
 
+    // Menyimpan absensi
+    Route::post('/meetings/{meeting}/absensi', [AttendanceController::class, 'store'])
+        ->middleware('auth')
+        ->name('attendance.store');
 
 });
 

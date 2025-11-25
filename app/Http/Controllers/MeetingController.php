@@ -5,8 +5,10 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreMeetingRequest;
 use App\Http\Requests\UpdateMeetingRequest;
 use App\Models\Meeting;
+use App\Models\AttendanceLink; // ← tambahan
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str; // ← tambahan
 use Barryvdh\DomPDF\Facade\Pdf;
 use PhpOffice\PhpWord\TemplateProcessor;
 
@@ -28,33 +30,41 @@ class MeetingController extends Controller
         $data = $request->validated();
         $data['created_by'] = Auth::user()->id;
 
-        // Tagify sends JSON string in input 'audience'
-    if ($request->filled('audience')) {
-        $audienceRaw = $request->input('audience');
-        // Some Tagify configs send a JSON array string like: [{"value":"X"},{"value":"Y"}]
-        $audDecoded = json_decode($audienceRaw, true);
+        // Tagify audience parsing
+        if ($request->filled('audience')) {
+            $audienceRaw = $request->input('audience');
+            $audDecoded = json_decode($audienceRaw, true);
 
-        // Normalize to array of strings
-        if (is_array($audDecoded) && isset($audDecoded[0]) && is_array($audDecoded[0]) && array_key_exists('value', $audDecoded[0])) {
-            $audience = array_map(fn($a) => trim($a['value']), $audDecoded);
-        } else if (is_array($audDecoded)) {
-            // if Tagify sends plain array of strings
-            $audience = array_map('trim', $audDecoded);
+            if (is_array($audDecoded) && isset($audDecoded[0]) && is_array($audDecoded[0]) && array_key_exists('value', $audDecoded[0])) {
+                $audience = array_map(fn($a) => trim($a['value']), $audDecoded);
+            } else if (is_array($audDecoded)) {
+                $audience = array_map('trim', $audDecoded);
+            } else {
+                $audience = array_map('trim', explode(',', $audienceRaw));
+            }
+
+            $audience = array_values(array_filter(array_unique($audience)));
+            $data['audience'] = $audience;
         } else {
-            // fallback: maybe comma-separated string
-            $audience = array_map('trim', explode(',', $audienceRaw));
+            $data['audience'] = null;
         }
 
-        // unique & filter empty
-        $audience = array_values(array_filter(array_unique($audience)));
-        $data['audience'] = $audience;
-    } else {
-        $data['audience'] = null;
-    }
+        // Create meeting
+        $meeting = Meeting::create($data);
 
-    $meeting = Meeting::create($data);
+        // ======================================================
+        // AUTO GENERATE TOKEN ABSENSI (SETIAP RAPAT 1 TOKEN)
+        // ======================================================
+        AttendanceLink::create([
+            'meeting_id' => $meeting->id,
+            'token'      => Str::random(64),
+            'expired_at' => now()->addDays(3),
+            'is_active'  => true,
+        ]);
 
-    return redirect()->route('meetings.show', $meeting)->with('success', 'Rapat berhasil dibuat.');
+        return redirect()
+            ->route('meetings.show', $meeting)
+            ->with('success', 'Rapat berhasil dibuat.');
     }
 
     public function show(Meeting $meeting)
@@ -69,10 +79,11 @@ class MeetingController extends Controller
 
     public function update(UpdateMeetingRequest $request, Meeting $meeting)
     {
-        $meeting->update($request->validated());
+        $data = $request->validated();
 
         if ($request->filled('audience')) {
-        $audDecoded = json_decode($request->input('audience'), true);
+            $audDecoded = json_decode($request->input('audience'), true);
+
             if (is_array($audDecoded) && isset($audDecoded[0]) && is_array($audDecoded[0]) && array_key_exists('value', $audDecoded[0])) {
                 $audience = array_map(fn($a) => trim($a['value']), $audDecoded);
             } else if (is_array($audDecoded)) {
@@ -80,14 +91,17 @@ class MeetingController extends Controller
             } else {
                 $audience = array_values(array_filter(array_unique(array_map('trim', explode(',', $request->input('audience'))))));
             }
-        $data['audience'] = $audience;
-    } else {
-        $data['audience'] = null;
-    }
 
-    $meeting->update($data);
+            $data['audience'] = $audience;
+        } else {
+            $data['audience'] = null;
+        }
 
-    return redirect()->route('meetings.show', $meeting)->with('success', 'Rapat berhasil diperbarui.');
+        $meeting->update($data);
+
+        return redirect()
+            ->route('meetings.show', $meeting)
+            ->with('success', 'Rapat berhasil diperbarui.');
     }
 
     public function destroy(Meeting $meeting)
@@ -137,7 +151,7 @@ class MeetingController extends Controller
     }
 
     /**
-     * Export Word DOCX using Template Processor
+     * Export Word DOCX
      */
     public function exportWord(Meeting $meeting)
     {

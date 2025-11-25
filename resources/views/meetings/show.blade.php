@@ -82,6 +82,46 @@
                 </tr>
             </table>
 
+            {{-- ========================= --}}
+            {{--     LINK ABSENSI RAPAT    --}}
+            {{-- ========================= --}}
+            @if($meeting->attendanceLink)
+                <div class="card mt-6 p-4 bg-gray-50 dark:bg-gray-800 border rounded">
+                    <h4 class="text-lg font-semibold mb-2 text-gray-800 dark:text-gray-200">
+                        Link Absensi Rapat
+                    </h4>
+
+                    @php
+                        $absenUrl = route('attendance.token', $meeting->attendanceLink->token);
+                    @endphp
+
+                    <input 
+                        type="text" 
+                        class="form-control w-full mb-2 p-2 rounded border bg-white dark:bg-gray-900 dark:text-gray-200"
+                        value="{{ $absenUrl }}"
+                        id="absenLinkInput"
+                        readonly
+                    >
+
+                    <button class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition"
+                        onclick="copyAbsenLink()">
+                        Copy Link Absensi
+                    </button>
+                </div>
+
+                <script>
+                    function copyAbsenLink() {
+                        const copyText = document.getElementById("absenLinkInput");
+                        navigator.clipboard.writeText(copyText.value)
+                            .then(() => alert("Link absensi berhasil disalin!"))
+                            .catch(err => console.error("Gagal menyalin:", err));
+                    }
+                </script>
+            @endif
+
+            {{-- ========================= --}}
+            {{--       BUTTON AKSI         --}}
+            {{-- ========================= --}}
             <div class="mt-6 flex flex-wrap gap-2">
                 <a href="{{ route('meetings.preview', $meeting) }}"
                    class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition">
