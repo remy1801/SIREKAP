@@ -52,6 +52,11 @@
                                     Notulen
                                 </a>
 
+                                <a href="{{ route('admin.attendance.rekap', $meeting->id) }}"
+                                    class="px-3 py-1 bg-indigo-600 text-white rounded hover:bg-indigo-700 text-sm">
+                                    Absensi
+                                </a>
+
                                 <a href="{{ route('meetings.edit', $meeting) }}"
                                    class="px-3 py-1 rounded bg-yellow-500 text-black hover:bg-yellow-600 text-xs transition">
                                    Edit

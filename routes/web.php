@@ -7,6 +7,7 @@ use App\Http\Controllers\AudienceController;
 use App\Http\Controllers\MinuteController;
 use App\Http\Controllers\MeetingPhotoController;
 use App\Http\Controllers\AttendanceController;
+use App\Http\Controllers\AdminAttendanceController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -74,6 +75,12 @@ Route::middleware('auth')->group(function () {
     Route::post('/meetings/{meeting}/absensi', [AttendanceController::class, 'store'])
         ->middleware('auth')
         ->name('attendance.store');
+    
+    // Admin untuk Rekap Absensi
+    Route::get('/meetings/{meeting}/attendance', [AdminAttendanceController::class, 'rekap'])
+        ->name('admin.attendance.rekap')
+        ->middleware(['auth']);
+
 
 });
 

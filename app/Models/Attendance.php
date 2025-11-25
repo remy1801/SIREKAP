@@ -17,6 +17,11 @@ class Attendance extends Model
         'keterangan',
     ];
 
+    protected $casts = [
+        'waktu_hadir' => 'datetime',
+    ];
+
+
     public function meeting()
     {
         return $this->belongsTo(Meeting::class);
