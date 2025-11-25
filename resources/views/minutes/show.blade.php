@@ -5,7 +5,7 @@
         </h2>
     </x-slot>
 
-    <div class="max-w-4xl mx-auto py-6">
+    <div class="max-w-4xl mx-auto py-6" x-data="{ showModal:false, modalImage:'' }">
 
         {{-- SUCCESS MESSAGE --}}
         @if(session('success'))
@@ -14,7 +14,7 @@
             </div>
         @endif
 
-        {{-- ERROR MESSAGE (VALIDASI) --}}
+        {{-- ERROR MESSAGE --}}
         @if ($errors->any())
             <div class="p-3 bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300 rounded mb-4">
                 <ul class="list-disc ml-5">
@@ -51,6 +51,7 @@
                 </a>
             @endif
 
+
             {{-- =======================
                  UPLOAD FOTO
             ======================== --}}
@@ -68,7 +69,6 @@
                        accept="image/*"
                        class="border p-2 rounded w-full bg-white dark:bg-gray-800 dark:text-gray-200">
 
-                {{-- Pesan error tepat di bawah input --}}
                 @error('photos')
                     <p class="text-red-600 dark:text-red-400 text-sm mt-1">{{ $message }}</p>
                 @enderror
@@ -82,6 +82,7 @@
                 </button>
             </form>
 
+
             {{-- =======================
                  GRID FOTO
             ======================== --}}
@@ -94,17 +95,18 @@
                     <div class="border rounded p-2 bg-gray-50 dark:bg-gray-800 dark:border-gray-700">
 
                         <img src="{{ asset('storage/' . $photo->filename) }}"
-                             class="w-full h-40 object-cover rounded">
+                             class="w-full h-40 object-cover rounded cursor-pointer hover:opacity-80 transition"
+                             @click="modalImage='{{ asset('storage/' . $photo->filename) }}'; showModal=true">
 
                         <form action="{{ route('meetings.photos.destroy', $photo->id) }}"
                               method="POST" class="mt-2">
                             @csrf
                             @method('DELETE')
-                            <button
-                                class="w-full bg-red-600 hover:bg-red-700 text-white p-1 rounded">
+                            <button class="w-full bg-red-600 hover:bg-red-700 text-white p-1 rounded">
                                 Hapus
                             </button>
                         </form>
+
                     </div>
                 @empty
                     <p class="text-gray-500 dark:text-gray-400">Belum ada foto.</p>
@@ -112,5 +114,30 @@
             </div>
 
         </div>
+
+
+        {{-- =======================
+            MODAL FULLSCREEN FOTO
+        ======================== --}}
+        <div
+        x-show="showModal"
+        x-transition.opacity
+        class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-6"
+        @click.self="showModal=false"
+    >
+        {{-- Tombol Close --}}
+        <button
+            class="absolute top-5 right-5 text-white text-3xl font-bold"
+            @click="showModal=false">&times;</button>
+
+        {{-- Gambar --}}
+        <img
+            :src="modalImage"
+            class="max-w-full max-h-[85vh] object-contain rounded shadow-lg"
+            x-transition.scale.75
+        >
+    </div>
+
+
     </div>
 </x-app-layout>
