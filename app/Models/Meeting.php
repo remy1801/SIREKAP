@@ -67,4 +67,10 @@ class Meeting extends Model
     {
         return $this->hasOne(MeetingReport::class);
     }
+
+    public function photos()
+    {
+        return $this->hasMany(MeetingPhoto::class);
+    }
+
 }

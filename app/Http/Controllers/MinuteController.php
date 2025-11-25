@@ -15,7 +15,7 @@ class MinuteController extends Controller
     public function show(Meeting $meeting)
     {
         $minute = $meeting->minute; // one-to-one
-
+        $meeting->load(['minute', 'photos']); 
         return view('minutes.show', compact('meeting', 'minute'));
     }
 

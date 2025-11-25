@@ -5,6 +5,7 @@ use App\Http\Controllers\MeetingController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AudienceController;
 use App\Http\Controllers\MinuteController;
+use App\Http\Controllers\MeetingPhotoController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -51,6 +52,15 @@ Route::middleware('auth')->group(function () {
     Route::post('/meetings/{meeting}/minutes', [MinuteController::class, 'store'])->name('minutes.store');
     Route::get('/meetings/{meeting}/minutes/edit', [MinuteController::class, 'edit'])->name('minutes.edit');
     Route::put('/meetings/{meeting}/minutes', [MinuteController::class, 'update'])->name('minutes.update');
+
+    // FOTO DOKUMENTASI
+    Route::post('/meetings/{meeting}/photos', [MeetingPhotoController::class, 'store'])
+        ->name('meetings.photos.store');
+
+    Route::delete('/meetings/photos/{photo}', [MeetingPhotoController::class, 'destroy'])
+        ->name('meetings.photos.destroy');
+
+
 
 });
 
