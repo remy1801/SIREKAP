@@ -58,9 +58,10 @@
         <div class="bg-white dark:bg-gray-900 shadow-md rounded-lg border border-gray-200 dark:border-gray-700">
             <div class="overflow-x-auto">
 
-                <table class="min-w-full text-sm">
+                <table class="min-w-full text-sm table-auto">
                     <thead class="bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200">
-                        <tr>
+                        <tr class="text-left">
+                            <th class="px-4 py-3 border-b">Nomor Surat</th>
                             <th class="px-4 py-3 border-b">Judul</th>
                             <th class="px-4 py-3 border-b">Tanggal</th>
                             <th class="px-4 py-3 border-b text-center">Aksi</th>
@@ -70,6 +71,8 @@
                     <tbody class="text-gray-700 dark:text-gray-300">
                         @forelse ($recentMeetings as $m)
                             <tr class="hover:bg-gray-50 dark:hover:bg-gray-800 transition">
+                                <td class="px-4 py-3 border-b">{{ $m->nomor_surat }}</td>
+
                                 <td class="px-4 py-3 border-b">{{ $m->judul }}</td>
 
                                 <td class="px-4 py-3 border-b">
