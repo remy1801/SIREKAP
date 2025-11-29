@@ -14,8 +14,8 @@ class MinuteController extends Controller
     // =========================
     public function show(Meeting $meeting)
     {
-        $minute = $meeting->minute; // one-to-one
-        $meeting->load(['minute', 'photos']); 
+        $minute = $meeting->minutes; // FIX
+        $meeting->load(['minutes', 'photos']); // FIX
         return view('minutes.show', compact('meeting', 'minute'));
     }
 
@@ -24,8 +24,7 @@ class MinuteController extends Controller
     // =========================
     public function create(Meeting $meeting)
     {
-        // cegah 2 notulen
-        if ($meeting->minute) {
+        if ($meeting->minutes) { // FIX
             return redirect()
                 ->route('minutes.edit', $meeting)
                 ->with('info', 'Notulen sudah ada, silakan edit.');
@@ -60,7 +59,7 @@ class MinuteController extends Controller
     // =========================
     public function edit(Meeting $meeting)
     {
-        $minute = $meeting->minute;
+        $minute = $meeting->minutes; // FIX
 
         if (!$minute) {
             return redirect()
@@ -80,7 +79,7 @@ class MinuteController extends Controller
             'ringkasan' => 'required|string',
         ]);
 
-        $minute = $meeting->minute;
+        $minute = $meeting->minutes; // FIX
 
         $minute->update([
             'ringkasan' => $request->ringkasan,
@@ -92,4 +91,5 @@ class MinuteController extends Controller
             ->route('minutes.show', $meeting)
             ->with('success', 'Notulen berhasil diperbarui.');
     }
+
 }

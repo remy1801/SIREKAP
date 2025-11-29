@@ -51,7 +51,7 @@ class Meeting extends Model
     }
 
     // Notulen rapat
-    public function minute()
+    public function minutes()
     {
         return $this->hasOne(Minute::class);
     }

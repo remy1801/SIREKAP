@@ -3,44 +3,46 @@
 namespace App\Http\Controllers;
 
 use App\Models\Meeting;
-use App\Models\MeetingReport;
+use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
 class MeetingReportController extends Controller
 {
-    public function generate(Meeting $meeting)
+    public function download($id)
     {
-        // Data yang dibutuhkan
-        $attendances = $meeting->attendances()->with('user')->get();
-        $notulen = $meeting->notulen; // jika sudah ada
-        $dokumentasi = $meeting->dokumentasi; // array foto?
+        // Ambil meeting dengan relasi penting
+        $meeting = Meeting::with([
+            'attendances.user', // asumsi Attendance->user relation exists
+            'minutes',          // asumsi minutes relation (hasOne/hasMany)
+            'photos'            // meeting photos
+        ])->findOrFail($id);
 
-        // Render PDF
-        $pdf = Pdf::loadView('reports.pdf_master', [
+        // Normalisasi: ambil minutes pertama jika ada
+        $minutes = null;
+        if ($meeting->relationLoaded('minutes')) {
+            // jika hasOne dinamai minute, fallback logic
+            $minutes = $meeting->minutes instanceof \Illuminate\Database\Eloquent\Collection
+                ? $meeting->minutes->first()
+                : $meeting->minutes;
+        }
+
+        // Siapkan data untuk view
+        $data = [
             'meeting' => $meeting,
-            'attendances' => $attendances,
-            'notulen' => $notulen,
-            'dokumentasi' => $dokumentasi,
-        ])->setPaper('A4');
+            'attendances' => $meeting->attendances ?? collect(),
+            'minutes' => $minutes,
+            'photos' => $meeting->photos ?? collect(),
+        ];
 
-        // Nama file
-        $filename = 'Rekap-Rapat-'.$meeting->id.'.pdf';
+        // Load view blade: resources/views/meetings/report.blade.php
+        $pdf = PDF::loadView('meetings.report', $data);
 
-        // Simpan ke storage
-        $path = 'reports/'.$filename;
-        Storage::disk('public')->put($path, $pdf->output());
+        // Optional: set paper & orientation
+        $pdf->setPaper('A4', 'portrait');
 
-        // Catat ke tabel meeting_reports
-        MeetingReport::create([
-            'meeting_id' => $meeting->id,
-            'file_path' => $path,
-            'generated_by' => Auth::user()->id,
-            'generated_at' => now(),
-        ]);
+        $filename = 'rekap_rapat_' . ($meeting->id ?? 'meeting') . '.pdf';
 
-        // Download langsung
         return $pdf->download($filename);
     }
 }

@@ -9,16 +9,16 @@ use App\Http\Controllers\MeetingPhotoController;
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\AdminAttendanceController;
 use App\Http\Controllers\MeetingReportController;
+use App\Http\Controllers\DashboardController;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('login');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
-
 Route::middleware('auth')->group(function () {
+
+    Route::get('/dashboard', [\App\Http\Controllers\DashboardController::class, 'index'])
+        ->name('dashboard');
 
     // Profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -82,12 +82,10 @@ Route::middleware('auth')->group(function () {
         ->name('admin.attendance.rekap')
         ->middleware(['auth']);
     
-    // Rekap Laporan Akhir
+    // Download rekap laporan
     Route::get('/meetings/{meeting}/report', 
-        [MeetingReportController::class, 'generate']
-    )->name('reports.generate');
-
-
+        [MeetingReportController::class, 'download']
+    )->name('meetings.report');
 
 });
 

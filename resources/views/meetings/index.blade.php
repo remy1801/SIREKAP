@@ -14,84 +14,196 @@
             </a>
         </div>
 
+        {{-- Form Pencarian --}}
+        <form method="GET" action="{{ route('meetings.index') }}" class="mb-6">
+        <div class="flex flex-col md:flex-row items-stretch md:items-center gap-4">
+
+            <!-- Input Pencarian -->
+            <div class="relative flex-1">
+                <span class="absolute inset-y-0 left-3 flex items-center text-gray-400 dark:text-gray-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" 
+                        fill="none" viewBox="0 0 24 24" 
+                        stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" 
+                            d="M21 21l-4.35-4.35m1.1-5.4a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+                    </svg>
+                </span>
+
+                <input type="text" name="search" value="{{ request('search') }}"
+                    class="w-full pl-11 pr-4 py-3 rounded-xl border
+                        bg-gray-100 border-gray-300 text-gray-800
+                        dark:bg-gray-800 dark:border-gray-700
+                        dark:text-gray-200 placeholder-gray-400
+                        focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+                        transition duration-150"
+                    placeholder="Cari rapat berdasarkan nomor surat atau judul...">
+            </div>
+
+            <!-- Tombol Cari -->
+            <button type="submit"
+                class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700
+                    text-white font-medium shadow transition">
+                Cari
+            </button>
+        </div>
+        </form>
+
+
+
+        @if(request('search'))
+            <div class="mb-3 text-gray-600 dark:text-gray-300">
+                Hasil pencarian untuk: <strong>"{{ request('search') }}"</strong>
+            </div>
+        @endif
+
         @if(session('success'))
             <div class="mb-4 p-3 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 rounded">
                 {{ session('success') }}
             </div>
         @endif
 
-        <div class="bg-white dark:bg-gray-900 shadow-md rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700">
+        {{-- TABLE WRAPPER RESPONSIVE --}}
+        <div class="bg-white dark:bg-gray-900 shadow-md rounded-lg border border-gray-200 dark:border-gray-700">
 
-            <table class="min-w-full text-sm">
-                <thead class="bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200">
-                    <tr class="text-left">
-                        <th class="px-4 py-2 border border-gray-300 dark:border-gray-700">Nomor Surat</th>
-                        <th class="px-4 py-2 border border-gray-300 dark:border-gray-700">Judul</th>
-                        <th class="px-4 py-2 border border-gray-300 dark:border-gray-700">Tanggal</th>
-                        <th class="px-4 py-2 border border-gray-300 dark:border-gray-700">Tempat</th>
-                        <th class="px-4 py-2 border border-gray-300 dark:border-gray-700 text-center">Aksi</th>
-                    </tr>
-                </thead>
-
-                <tbody class="text-gray-700 dark:text-gray-300">
-                    @forelse($meetings as $meeting)
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-800 transition">
-                            <td class="px-4 py-2 border border-gray-300 dark:border-gray-700">{{ $meeting->nomor_surat }}</td>
-                            <td class="px-4 py-2 border border-gray-300 dark:border-gray-700">{{ $meeting->judul }}</td>
-                            <td class="px-4 py-2 border border-gray-300 dark:border-gray-700">{{ \Carbon\Carbon::parse($meeting->tanggal)->translatedFormat('d F Y') }}</td>
-                            <td class="px-4 py-2 border border-gray-300 dark:border-gray-700">{{ $meeting->tempat }}</td>
-                            <td class="px-4 py-2 border border-gray-300 dark:border-gray-700 text-center space-x-2">
-
-                                <a href="{{ route('meetings.show', $meeting) }}"
-                                   class="px-3 py-1 rounded bg-blue-600 text-white hover:bg-blue-700 text-xs transition">
-                                   Detail
-                                </a>
-
-                                <a href="{{ route('minutes.show', $meeting) }}"
-                                    class="px-3 py-1 rounded bg-purple-600 text-white hover:bg-purple-700 text-xs transition">
-                                    Notulen
-                                </a>
-
-                                <a href="{{ route('admin.attendance.rekap', $meeting->id) }}"
-                                    class="px-3 py-1 bg-indigo-600 text-white rounded hover:bg-indigo-700 text-sm">
-                                    Absensi
-                                </a>
-
-                                <a href="{{ route('reports.generate', $meeting->id) }}"
-                                    class="px-3 py-1 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm">
-                                    Laporan
-                                </a>
-
-
-                                <a href="{{ route('meetings.edit', $meeting) }}"
-                                   class="px-3 py-1 rounded bg-yellow-500 text-black hover:bg-yellow-600 text-xs transition">
-                                   Edit
-                                </a>
-
-                                <form action="{{ route('meetings.destroy', $meeting) }}" method="POST" class="inline-block">
-                                    @csrf @method('DELETE')
-                                    <button onclick="return confirm('Hapus rapat ini?')"
-                                            class="px-3 py-1 rounded bg-red-600 text-white hover:bg-red-700 text-xs transition">
-                                        Hapus
-                                    </button>
-                                </form>
-
-                            </td>
-                        </tr>
-                    @empty
+            <div class="overflow-x-auto md:overflow-visible">
+                <table class="min-w-full text-sm">
+                    <thead class="bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200">
                         <tr>
-                            <td class="px-4 py-2 border text-center dark:text-gray-300 dark:border-gray-700" colspan="5">
-                                Belum ada rapat.
-                            </td>
+                            <th class="px-4 py-3 border-b">Nomor Surat</th>
+                            <th class="px-4 py-3 border-b">Judul</th>
+                            <th class="px-4 py-3 border-b">Tanggal</th>
+                            <th class="px-4 py-3 border-b">Tempat</th>
+                            <th class="px-4 py-3 border-b text-center">Aksi</th>
                         </tr>
-                    @endforelse
-                </tbody>
+                    </thead>
 
-            </table>
+                    <tbody class="text-gray-700 dark:text-gray-300">
+                        @forelse($meetings as $meeting)
+                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-800 transition">
+                                <td class="px-4 py-3 border-b">{{ $meeting->nomor_surat }}</td>
+                                <td class="px-4 py-3 border-b">{{ $meeting->judul }}</td>
+
+                                <td class="px-4 py-3 border-b">
+                                    {{ \Carbon\Carbon::parse($meeting->tanggal)->translatedFormat('d F Y') }}
+                                </td>
+
+                                <td class="px-4 py-3 border-b">{{ $meeting->tempat }}</td>
+
+                                <td class="px-4 py-3 border-b">
+                                    <div class="flex items-center justify-center space-x-3">
+
+                                        {{-- DETAIL --}}
+                                        <a href="{{ route('meetings.show', $meeting) }}"
+                                           class="icon-btn text-blue-600"
+                                           data-tip="Detail">
+                                            <i data-lucide="file-text" class="icon-14"></i>
+                                        </a>
+
+                                        {{-- NOTULEN --}}
+                                        <a href="{{ route('minutes.show', $meeting) }}"
+                                           class="icon-btn text-purple-600"
+                                           data-tip="Notulen">
+                                            <i data-lucide="clipboard-list" class="icon-14"></i>
+                                        </a>
+
+                                        {{-- ABSENSI --}}
+                                        <a href="{{ route('admin.attendance.rekap', $meeting->id) }}"
+                                           class="icon-btn text-indigo-600"
+                                           data-tip="Absensi">
+                                            <i data-lucide="users" class="icon-14"></i>
+                                        </a>
+
+                                        {{-- LAPORAN --}}
+                                        <a href="{{ route('meetings.report', $meeting->id) }}"
+                                           class="icon-btn text-green-600"
+                                           data-tip="Laporan">
+                                            <i data-lucide="bar-chart-3" class="icon-14"></i>
+                                        </a>
+
+                                        {{-- EDIT --}}
+                                        <a href="{{ route('meetings.edit', $meeting) }}"
+                                           class="icon-btn text-yellow-500"
+                                           data-tip="Edit">
+                                            <i data-lucide="pencil" class="icon-14"></i>
+                                        </a>
+
+                                        {{-- HAPUS --}}
+                                        <form action="{{ route('meetings.destroy', $meeting) }}" method="POST">
+                                            @csrf @method('DELETE')
+                                            <button class="icon-btn text-red-600"
+                                                    data-tip="Hapus"
+                                                    onclick="return confirm('Hapus rapat ini?')">
+                                                <i data-lucide="trash-2" class="icon-14"></i>
+                                            </button>
+                                        </form>
+
+                                    </div>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td class="px-4 py-3 border-b text-center" colspan="5">
+                                    Belum ada rapat.
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
         </div>
 
         <div class="mt-4">
             {{ $meetings->links() }}
         </div>
     </div>
+
+    {{-- Tooltip CSS --}}
+    <style>
+        .icon-btn {
+            position: relative;
+            display: inline-flex;
+            padding: 3px;
+        }
+        .icon-btn .tooltip {
+            position: absolute;
+            bottom: -26px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 3px 6px;
+            background: #111;
+            color: #fff;
+            font-size: 10px;
+            border-radius: 4px;
+            opacity: 0;
+            pointer-events: none;
+            white-space: nowrap;
+            transition: 0.2s ease;
+            z-index: 50;
+        }
+        .icon-btn:hover .tooltip {
+            opacity: 1;
+        }
+
+        .icon-14 {
+            width: 14px;
+            height: 14px;
+        }
+    </style>
+
+    {{-- Tooltip Script --}}
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.icon-btn').forEach(el => {
+                const tip = document.createElement('div');
+                tip.className = 'tooltip';
+                tip.innerText = el.dataset.tip;
+                el.appendChild(tip);
+            });
+        });
+    </script>
+
+    {{-- Lucide --}}
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script> lucide.createIcons(); </script>
+
 </x-app-layout>

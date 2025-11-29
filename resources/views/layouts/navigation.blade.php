@@ -6,7 +6,20 @@
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('dashboard') }}">
-                        <x-application-logo class="block h-9 w-auto fill-current text-gray-800 dark:text-gray-200" />
+                        <div class="flex items-center space-x-3">
+                            <img src="{{ asset('logo_pta.png') }}" 
+                                alt="PTA Logo" 
+                                class="h-10 w-auto">
+
+                            <div class="flex flex-col leading-tight">
+                                <span class="text-lg font-semibold text-gray-800 dark:text-gray-200">
+                                    SIREKAP PTA Pekanbaru
+                                </span>
+                                <span class="text-[10px] text-gray-600 dark:text-gray-400 tracking-wide">
+                                Sistem Informasi Rapat Elektronik dan Kearsipan
+                                </span>
+                            </div>
+                        </div>
                     </a>
                 </div>
 
@@ -45,9 +58,9 @@
                     </x-slot>
 
                     <x-slot name="content">
-                        <x-dropdown-link :href="route('profile.edit')">
+                        {{-- <x-dropdown-link :href="route('profile.edit')">
                             {{ __('Profile') }}
-                        </x-dropdown-link>
+                        </x-dropdown-link> --}}
 
                         <!-- Authentication -->
                         <form method="POST" action="{{ route('logout') }}">
@@ -95,9 +108,9 @@
             </div>
 
             <div class="mt-3 space-y-1">
-                <x-responsive-nav-link :href="route('profile.edit')">
+                {{-- <x-responsive-nav-link :href="route('profile.edit')">
                     {{ __('Profile') }}
-                </x-responsive-nav-link>
+                </x-responsive-nav-link> --}}
 
                 <!-- Authentication -->
                 <form method="POST" action="{{ route('logout') }}">

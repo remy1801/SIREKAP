@@ -14,9 +14,17 @@ use PhpOffice\PhpWord\TemplateProcessor;
 
 class MeetingController extends Controller
 {
-    public function index()
+    public function index(\Illuminate\Http\Request $request)
     {
-        $meetings = Meeting::with('creator')->orderByDesc('tanggal')->paginate(20);
+        $search = $request->input('search');
+
+        $meetings = Meeting::with('creator')
+        ->when($search, function ($query) use ($search) {
+            $query->where('judul', 'like', "%{$search}%")
+                  ->orWhere('nomor_surat', 'like', "%{$search}%")
+                  ->orWhere('tempat', 'like', "%{$search}%");
+        })
+        ->orderByDesc('tanggal')->paginate(20)->appends(['search' => $search]);;
         return view('meetings.index', compact('meetings'));
     }
 
