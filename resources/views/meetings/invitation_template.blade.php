@@ -193,9 +193,12 @@
 
     <p style="text-align:right;">
         Pekanbaru, {{ formatTanggalIndo($meeting->tanggal) }}<br>
-        Ketua Panitia<br><br><br><br>
-        _______________________________
+        {{ $sign['jabatan'] ?? '' }}<br><br><br><br>
+        <span style="font-weight:bold; text-decoration:underline;">
+            {{ $sign['namaj'] ?? '' }}
+        </span>
     </p>
+
 
 </body>
 </html>

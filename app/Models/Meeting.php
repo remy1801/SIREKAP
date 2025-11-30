@@ -19,6 +19,7 @@ class Meeting extends Model
         'waktu_mulai',
         'created_by',
         'audience',
+        'penandatangan',
     ];
 
     protected $casts = [

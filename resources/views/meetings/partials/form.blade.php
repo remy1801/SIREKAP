@@ -49,6 +49,35 @@
                value="{{ old('lampiran', $meeting->lampiran ?? '') }}">
     </div>
 
+    <div>
+        <label class="font-medium text-gray-700 dark:text-gray-300">Penandatangan</label>
+    
+        <select name="penandatangan"
+            class="w-full border-gray-300 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200
+                rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500" required>
+
+            <option value="">-- Pilih Pejabat --</option>
+
+            <option value="ketua" {{ old('penandatangan', $meeting->penandatangan ?? '') == 'ketua' ? 'selected' : '' }}>
+                Ketua PTA Pekanbaru
+            </option>
+
+            <option value="wakil" {{ old('penandatangan', $meeting->penandatangan ?? '') == 'wakil' ? 'selected' : '' }}>
+                Wakil Ketua PTA Pekanbaru
+            </option>
+
+            <option value="sekretaris" {{ old('penandatangan', $meeting->penandatangan ?? '') == 'sekretaris' ? 'selected' : '' }}>
+                Sekretaris
+            </option>
+
+            <option value="panitera" {{ old('penandatangan', $meeting->penandatangan ?? '') == 'panitera' ? 'selected' : '' }}>
+                Panitera
+            </option>
+
+        </select>
+    </div>
+
+
     {{-- ========================= --}}
     {{-- AUDIENCE — TAGIFY HYBRID --}}
     {{-- ========================= --}}
