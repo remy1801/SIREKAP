@@ -37,7 +37,7 @@
                         Waktu
                     </th>
                     <td class="border border-gray-300 dark:border-gray-700 px-3 py-2">
-                        {{ $meeting->waktu_mulai }}
+                        {{ date('H:i', strtotime($meeting->waktu_mulai)) }} WIB s/d Selesai
                     </td>
                 </tr>
 

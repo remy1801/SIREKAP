@@ -107,7 +107,7 @@
         </h2>
 
         <div class="cover-sub">
-            <div><strong>Tanggal:</strong> {{ $meeting->tanggal->format('d F Y') }}</div>
+            <div><strong>Tanggal:</strong> {{ \Carbon\Carbon::parse($meeting->tanggal)->locale('id')->translatedFormat('d F Y') }}</div>
             <div><strong>Tempat:</strong> {{ $meeting->tempat }}</div>
         </div>
     </div>

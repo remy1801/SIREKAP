@@ -25,9 +25,9 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    // ======================================
-    // CUSTOM MEETING ROUTES (HARUS DI ATAS)
-    // ======================================
+    // =======================
+    // CUSTOM MEETING ROUTES 
+    // =======================
     Route::get('/meetings/{meeting}/preview', [MeetingController::class, 'preview'])
         ->name('meetings.preview');
 
@@ -40,14 +40,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/meetings/{meeting}/export-word', [MeetingController::class, 'exportWord'])
         ->name('meetings.word');
 
-    // ======================================
-    // CRUD STANDARD (DILETAKKAN PALING BAWAH)
-    // ======================================
+    // ==============
+    // CRUD STANDARD 
+    // ==============
     Route::resource('meetings', MeetingController::class)->middleware('auth');
 
     // Untuk Audience
-    Route::get('/audiences', [AudienceController::class, 'index'])->name('audiences.index'); // returns JSON list
-    Route::post('/audiences', [AudienceController::class, 'store'])->name('audiences.store'); // create suggestion
+    Route::get('/audiences', [AudienceController::class, 'index'])->name('audiences.index');
+    Route::post('/audiences', [AudienceController::class, 'store'])->name('audiences.store');
 
     // Minutes (Notulen)
     Route::get('/meetings/{meeting}/minutes', [MinuteController::class, 'show'])->name('minutes.show');

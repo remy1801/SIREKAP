@@ -111,6 +111,23 @@
             $thn = date('Y', strtotime($tanggal));
             return "$tgl $bln $thn";
         }
+
+        function formatHariTanggalIndo($tanggal) {
+            $hari = [
+                'Sunday' => 'Minggu',
+                'Monday' => 'Senin',
+                'Tuesday' => 'Selasa',
+                'Wednesday' => 'Rabu',
+                'Thursday' => 'Kamis',
+                'Friday' => 'Jumat',
+                'Saturday' => 'Sabtu'
+            ];
+
+            $hariInggris = date('l', strtotime($tanggal));
+            $hariIndo = $hari[$hariInggris];
+
+            return $hariIndo . ', ' . formatTanggalIndo($tanggal);
+        }
     @endphp
 
     {{-- NOMOR / SIFAT / LAMPIRAN / HAL --}}
@@ -168,11 +185,11 @@
     <table class="info-table" style="margin-left:20px;">
         <tr>
             <td style="width:150px;">Hari/Tanggal</td>
-            <td>: {{ formatTanggalIndo($meeting->tanggal) }}</td>
+            <td>: {{ formatHariTanggalIndo($meeting->tanggal) }}</td>
         </tr>
         <tr>
             <td>Waktu</td>
-            <td>: {{ $meeting->waktu_mulai }}</td>
+            <td>: {{ date('H:i', strtotime($meeting->waktu_mulai)) }} WIB s/d Selesai</td>
         </tr>
         <tr>
             <td>Tempat</td>

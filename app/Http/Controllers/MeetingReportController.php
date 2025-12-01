@@ -9,6 +9,30 @@ use Illuminate\Support\Facades\Storage;
 
 class MeetingReportController extends Controller
 {
+    private function getSign($key)
+    {
+        $pejabat = [
+            'ketua' => [
+                'jabatan' => 'Ketua Pengadilan Tinggi Agama Pekanbaru',
+                'namaj' => 'Dr. H. M. Sutomo, S.H., M.H.'
+            ],
+            'wakil' => [
+                'jabatan' => 'Wakil Ketua Pengadilan Tinggi Agama Pekanbaru',
+                'namaj' => 'Dr. Syaifuddin, S.H., M.Hum.'
+            ],
+            'sekretaris' => [
+                'jabatan' => 'Sekretaris Pengadilan Tinggi Agama Pekanbaru',
+                'namaj' => 'Dr. Mukti Ali, S.Ag., M.H.'
+            ],
+            'panitera' => [
+                'jabatan' => 'Panitera Pengadilan Tinggi Agama Pekanbaru',
+                'namaj' => 'Drs. Fakhrurazi, M.H.'
+            ],
+        ];
+
+        return $pejabat[$key] ?? ['jabatan' => '', 'namaj' => ''];
+    }
+
     public function download($id)
     {
         // Ambil meeting dengan relasi penting
@@ -17,6 +41,8 @@ class MeetingReportController extends Controller
             'minutes',          // asumsi minutes relation (hasOne/hasMany)
             'photos'            // meeting photos
         ])->findOrFail($id);
+
+        $sign = $this->getSign($meeting->penandatangan);
 
         // Normalisasi: ambil minutes pertama jika ada
         $minutes = null;
@@ -33,6 +59,7 @@ class MeetingReportController extends Controller
             'attendances' => $meeting->attendances ?? collect(),
             'minutes' => $minutes,
             'photos' => $meeting->photos ?? collect(),
+            'sign' => $sign,
         ];
 
         // Load view blade: resources/views/meetings/report.blade.php
