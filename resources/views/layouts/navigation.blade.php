@@ -32,6 +32,14 @@
                     <x-nav-link :href="route('meetings.index')" :active="request()->routeIs('meetings.*')">
                         {{ __('Rapat') }}
                     </x-nav-link>
+                    @auth
+                        @if(auth()->user()->role?->name === 'admin')
+                            <x-nav-link :href="route('admin.users.index')"
+                                        :active="request()->routeIs('admin.users.*')">
+                                {{ __('Pengguna') }}
+                            </x-nav-link>
+                        @endif
+                    @endauth
                 </div>
             </div>
 
@@ -58,9 +66,9 @@
                     </x-slot>
 
                     <x-slot name="content">
-                        {{-- <x-dropdown-link :href="route('profile.edit')">
+                        <x-dropdown-link :href="route('profile.edit')">
                             {{ __('Profile') }}
-                        </x-dropdown-link> --}}
+                        </x-dropdown-link>
 
                         <!-- Authentication -->
                         <form method="POST" action="{{ route('logout') }}">
@@ -96,8 +104,17 @@
             </x-responsive-nav-link>
 
             <x-responsive-nav-link :href="route('meetings.index')" :active="request()->routeIs('meetings.*')">
-                {{ __('Undangan Rapat') }}
+                {{ __('Rapat') }}
             </x-responsive-nav-link>
+
+            @auth
+                @if(auth()->user()->role?->name === 'admin')
+                    <x-responsive-nav-link :href="route('admin.users.index')"
+                                            :active="request()->routeIs('admin.users.*')">
+                        {{ __('Pengguna') }}
+                    </x-responsive-nav-link>
+                @endif
+            @endauth
         </div>
 
         <!-- Responsive Settings Options -->

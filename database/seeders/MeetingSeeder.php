@@ -2,17 +2,23 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\Meeting;
+use App\Models\User;
 
 class MeetingSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
+        // Ambil admin berdasarkan role
+        $admin = User::whereHas('role', function ($q) {
+            $q->where('name', 'admin');
+        })->first();
+
+        if (!$admin) {
+            throw new \Exception('Admin user tidak ditemukan. Jalankan RoleSeeder & UserSeeder terlebih dahulu.');
+        }
+
         Meeting::create([
             'nomor_surat' => '001/SIREKAP/PTA/2025',
             'judul' => 'Rapat Evaluasi Kinerja Bulanan',
@@ -21,7 +27,7 @@ class MeetingSeeder extends Seeder
             'tempat' => 'Ruang Rapat Utama',
             'tanggal' => '2025-11-10',
             'waktu_mulai' => '09:00:00',
-            'created_by' => 1, // admin
+            'created_by' => $admin->id,
         ]);
 
         Meeting::create([
@@ -32,7 +38,7 @@ class MeetingSeeder extends Seeder
             'tempat' => 'Zoom Meeting',
             'tanggal' => '2025-11-12',
             'waktu_mulai' => '13:30:00',
-            'created_by' => 1,
+            'created_by' => $admin->id,
         ]);
     }
 }
