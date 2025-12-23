@@ -54,6 +54,13 @@
                     Edit Notulen
                 </a>
 
+                <a href="{{ route('meetings.notulensi.pdf', $meeting) }}"
+                    target="_blank"
+                    class="inline-flex items-center px-4 py-2 bg-red-600 text-white text-sm
+                            rounded-lg hover:bg-red-700 transition">
+                    📄 Unduh Notulensi (PDF)
+                </a>
+
             @endif
         </div>
 

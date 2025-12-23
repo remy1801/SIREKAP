@@ -171,7 +171,15 @@
     <div class="section">
         <div class="section-title">Notulensi Rapat</div>
 
-        @if($minutes && ($minutes->ringkasan ?? false))
+        <div class="no-border-table">
+            @includeIf('meetings.notulensi-pdf', [
+                'meeting' => $meeting,
+                'minutes' => $minutes,
+                'noBorder' => true
+            ])
+        </div>
+
+        {{-- @if($minutes && ($minutes->ringkasan ?? false))
             <div style="white-space: pre-wrap; font-size: 12pt;">
                 {!! nl2br(e($minutes->ringkasan)) !!}
             </div>
@@ -181,7 +189,7 @@
 
         @if($minutes && ($minutes->file_path ?? false))
             <p class="small">Lampiran notulensi: {{ $minutes->file_path }}</p>
-        @endif
+        @endif --}}
     </div>
 
     <div class="page-break"></div>

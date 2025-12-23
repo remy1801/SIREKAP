@@ -6,6 +6,7 @@ use App\Models\Meeting;
 use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Storage;
+use Carbon\Carbon;
 
 class MeetingReportController extends Controller
 {
@@ -71,5 +72,42 @@ class MeetingReportController extends Controller
         $filename = 'rekap_rapat_' . ($meeting->id ?? 'meeting') . '.pdf';
 
         return $pdf->download($filename);
+    }
+
+    public function notulensiPdf(Meeting $meeting)
+    {
+        // Load relasi
+        $meeting->load('minutes.uploader');
+
+        $minutes = $meeting->minutes;
+
+        if (!$minutes) {
+            abort(404, 'Notulensi belum dibuat');
+        }
+
+        $notulis = $minutes->uploader;
+
+        $hari = Carbon::parse($meeting->tanggal)
+            ->locale('id')
+            ->dayName;
+
+        $tanggal = Carbon::parse($meeting->tanggal)
+            ->translatedFormat('d F Y');
+
+        $sign = $this->getSign($meeting->penandatangan);
+
+        $pdf = Pdf::loadView(
+            'meetings.notulensi-pdf',
+            compact(
+                'meeting',
+                'minutes',
+                'notulis',
+                'hari',
+                'tanggal',
+                'sign'
+            )
+        );
+
+        return $pdf->stream('notulensi-rapat.pdf');
     }
 }

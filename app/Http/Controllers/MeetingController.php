@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Barryvdh\DomPDF\Facade\Pdf;
 use PhpOffice\PhpWord\TemplateProcessor;
+use Carbon\Carbon;
 
 class MeetingController extends Controller
 {
@@ -251,5 +252,42 @@ class MeetingController extends Controller
         $template->saveAs($path);
 
         return response()->download($path);
+    }
+
+    public function notulensiPdf(Meeting $meeting)
+    {
+        // Load relasi
+        $meeting->load('minutes.uploader');
+
+        $minutes = $meeting->minutes;
+
+        if (!$minutes) {
+            abort(404, 'Notulensi belum dibuat');
+        }
+
+        $notulis = $minutes->uploader;
+
+        $hari = Carbon::parse($meeting->tanggal)
+            ->locale('id')
+            ->dayName;
+
+        $tanggal = Carbon::parse($meeting->tanggal)
+            ->translatedFormat('d F Y');
+
+        $sign = $this->getSign($meeting->penandatangan);
+
+        $pdf = Pdf::loadView(
+            'meetings.notulensi-pdf',
+            compact(
+                'meeting',
+                'minutes',
+                'notulis',
+                'hari',
+                'tanggal',
+                'sign'
+            )
+        );
+
+        return $pdf->stream('notulensi-rapat.pdf');
     }
 }

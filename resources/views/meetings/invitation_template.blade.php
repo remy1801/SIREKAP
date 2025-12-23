@@ -81,7 +81,7 @@
         <table class="kop-table">
             <tr>
                 <td style="width:110px;">
-                    <img src="{{ public_path('logo_pta.png') }}" class="kop-logo">
+                    <img src="{{ public_path('logo_pta2.png') }}" class="kop-logo">
                 </td>
                 <td>
                     <div class="kop-title">MAHKAMAH AGUNG REPUBLIK INDONESIA</div>

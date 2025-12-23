@@ -92,6 +92,10 @@ Route::middleware('auth')->group(function () {
         [MeetingReportController::class, 'download']
     )->name('meetings.report');
 
+    Route::get(
+        '/meetings/{meeting}/notulensi/pdf',
+        [MeetingController::class, 'notulensiPdf']
+    )->name('meetings.notulensi.pdf');
 });
 
 require __DIR__.'/auth.php';
