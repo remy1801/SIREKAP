@@ -18,6 +18,38 @@
                     + Tambah User
                 </a>
             </div>
+            <div class="bg-white rounded-xl shadow p-4 mb-6">
+                <form action="{{ route('admin.users.import') }}" method="POST" enctype="multipart/form-data" class="flex gap-4 items-center">
+                    @csrf
+
+                    <input type="file" name="file" required
+                        class="border rounded px-3 py-2 text-sm">
+
+                    <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded">
+                        Import Excel
+                    </button>
+                </form>
+
+                <p class="text-xs text-gray-500 mt-2">
+                    * Password default = NIP, user wajib ganti setelah login
+                </p>
+            </div>
+
+            @if(session('import_errors'))
+                <div class="bg-red-50 border border-red-200 rounded p-4 mt-4">
+                    <p class="font-semibold text-red-700 mb-2">
+                        Beberapa data gagal diimport:
+                    </p>
+                    <ul class="text-sm text-red-600 list-disc pl-5">
+                        @foreach(session('import_errors') as $failure)
+                            <li>
+                                Baris {{ $failure->row() }}:
+                                {{ implode(', ', $failure->errors()) }}
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
 
             <div class="bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden">
                 <table class="min-w-full text-sm">

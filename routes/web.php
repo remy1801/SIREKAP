@@ -96,6 +96,11 @@ Route::middleware('auth')->group(function () {
         '/meetings/{meeting}/notulensi/pdf',
         [MeetingController::class, 'notulensiPdf']
     )->name('meetings.notulensi.pdf');
+
+    Route::post('/admin/users/import', [UserController::class, 'import'])
+        ->middleware('role:admin')
+        ->name('admin.users.import');
+
 });
 
 require __DIR__.'/auth.php';

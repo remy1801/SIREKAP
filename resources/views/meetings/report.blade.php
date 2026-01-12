@@ -175,6 +175,8 @@
             @includeIf('meetings.notulensi-pdf', [
                 'meeting' => $meeting,
                 'minutes' => $minutes,
+                'notulis' => $notulis,
+                'sign' => $sign,
                 'noBorder' => true
             ])
         </div>

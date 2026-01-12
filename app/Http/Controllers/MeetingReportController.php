@@ -10,6 +10,9 @@ use Carbon\Carbon;
 
 class MeetingReportController extends Controller
 {
+    /**
+     * Mapping penandatangan
+     */
     private function getSign($key)
     {
         $pejabat = [
@@ -34,49 +37,64 @@ class MeetingReportController extends Controller
         return $pejabat[$key] ?? ['jabatan' => '', 'namaj' => ''];
     }
 
+    /**
+     * Download laporan rapat (PDF)
+     */
     public function download($id)
     {
-        // Ambil meeting dengan relasi penting
+        // ===============================
+        // LOAD MEETING + RELASI
+        // ===============================
         $meeting = Meeting::with([
-            'attendances.user', // asumsi Attendance->user relation exists
-            'minutes',          // asumsi minutes relation (hasOne/hasMany)
-            'photos'            // meeting photos
+            'attendances.user',
+            'minutes.uploader',
+            'photos',
         ])->findOrFail($id);
 
+        // ===============================
+        // DATA UTAMA
+        // ===============================
         $sign = $this->getSign($meeting->penandatangan);
 
-        // Normalisasi: ambil minutes pertama jika ada
+        // Minutes (aman untuk hasOne / hasMany)
         $minutes = null;
-        if ($meeting->relationLoaded('minutes')) {
-            // jika hasOne dinamai minute, fallback logic
+        if ($meeting->minutes) {
             $minutes = $meeting->minutes instanceof \Illuminate\Database\Eloquent\Collection
                 ? $meeting->minutes->first()
                 : $meeting->minutes;
         }
 
-        // Siapkan data untuk view
+        // NOTULIS (INI YANG SEBELUMNYA HILANG)
+        $notulis = $minutes?->uploader;
+
+        // ===============================
+        // DATA UNTUK VIEW
+        // ===============================
         $data = [
-            'meeting' => $meeting,
+            'meeting'     => $meeting,
             'attendances' => $meeting->attendances ?? collect(),
-            'minutes' => $minutes,
-            'photos' => $meeting->photos ?? collect(),
-            'sign' => $sign,
+            'minutes'     => $minutes,
+            'notulis'     => $notulis, // 🔑 WAJIB
+            'photos'      => $meeting->photos ?? collect(),
+            'sign'        => $sign,
         ];
 
-        // Load view blade: resources/views/meetings/report.blade.php
-        $pdf = PDF::loadView('meetings.report', $data);
+        // ===============================
+        // GENERATE PDF
+        // ===============================
+        $pdf = Pdf::loadView('meetings.report', $data)
+            ->setPaper('A4', 'portrait');
 
-        // Optional: set paper & orientation
-        $pdf->setPaper('A4', 'portrait');
-
-        $filename = 'rekap_rapat_' . ($meeting->id ?? 'meeting') . '.pdf';
+        $filename = 'rekap_rapat_' . $meeting->id . '.pdf';
 
         return $pdf->download($filename);
     }
 
+    /**
+     * Download notulensi saja (opsional, konsistensi)
+     */
     public function notulensiPdf(Meeting $meeting)
     {
-        // Load relasi
         $meeting->load('minutes.uploader');
 
         $minutes = $meeting->minutes;
