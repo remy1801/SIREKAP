@@ -24,6 +24,7 @@ class UsersImport implements
 
     public function model(array $row)
     {
+        $nip = trim((string) $row['nip']);
         $role = Role::where('name', strtolower($row['role']))->first();
 
         return new User([
@@ -31,7 +32,7 @@ class UsersImport implements
             'nama'     => $row['nama'],
             'jabatan'  => $row['jabatan'] ?? null,
             'role_id'  => $role->id,
-            'password' => Hash::make($row['nip']), // default password
+            'password' => Hash::make($nip), // default password
         ]);
     }
 
