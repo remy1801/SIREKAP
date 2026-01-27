@@ -18,7 +18,7 @@
                     + Tambah User
                 </a>
             </div>
-            <div class="bg-white rounded-xl shadow p-4 mb-6">
+            <div class="bg-white rounded-xl dark:bg-gray-800 shadow p-4 mb-6">
                 <form action="{{ route('admin.users.import') }}" method="POST" enctype="multipart/form-data" class="flex gap-4 items-center">
                     @csrf
 

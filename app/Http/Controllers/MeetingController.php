@@ -12,6 +12,7 @@ use Illuminate\Support\Str;
 use Barryvdh\DomPDF\Facade\Pdf;
 use PhpOffice\PhpWord\TemplateProcessor;
 use Carbon\Carbon;
+use Illuminate\Http\Request;
 
 class MeetingController extends Controller
 {
@@ -44,17 +45,32 @@ class MeetingController extends Controller
 
 
 
-    public function index(\Illuminate\Http\Request $request)
+    public function index(Request $request)
     {
         $search = $request->input('search');
 
+        // sorting
+        $sort = $request->get('sort', 'tanggal');
+        $direction = $request->get('direction', 'desc');
+
+        //whitelist kolom
+        $allowedSorts = ['nomor_surat', 'judul', 'tanggal', 'tempat'];
+
+        if (!in_array($sort, $allowedSorts)) {
+            $sort = 'tanggal';
+        }
+
         $meetings = Meeting::with('creator')
         ->when($search, function ($query) use ($search) {
-            $query->where('judul', 'like', "%{$search}%")
+            $query->where(function ($q) use ($search) {
+                $q->where('judul', 'like', "%{$search}%")
                   ->orWhere('nomor_surat', 'like', "%{$search}%")
                   ->orWhere('tempat', 'like', "%{$search}%");
+            });
         })
-        ->orderByDesc('tanggal')->paginate(20)->appends(['search' => $search]);
+        ->orderBy($sort, $direction)
+        ->paginate(20)
+        ->withQueryString();
 
         return view('meetings.index', compact('meetings'));
     }

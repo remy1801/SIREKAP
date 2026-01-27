@@ -91,4 +91,44 @@
             </div>
         </div>
     </div>
+    
+    <!-- Responsive Navigation Menu -->
+    <div x-show="open"
+        x-transition
+        class="sm:hidden border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
+
+        <div class="pt-2 pb-3 space-y-1 px-4">
+            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+                {{ __('Dashboard') }}
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link :href="route('meetings.index')" :active="request()->routeIs('meetings.*')">
+                {{ __('Rapat') }}
+            </x-responsive-nav-link>
+
+            @auth
+                @if(auth()->user()->role?->name === 'admin')
+                    <x-responsive-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')">
+                        {{ __('Pengguna') }}
+                    </x-responsive-nav-link>
+                @endif
+            @endauth
+        </div>
+
+        <!-- User Info -->
+        <div class="border-t border-gray-200 dark:border-gray-700 px-4 py-3">
+            <div class="text-sm font-medium text-gray-800 dark:text-gray-200">
+                {{ Auth::user()->nama }}
+            </div>
+
+            <form method="POST" action="{{ route('logout') }}" class="mt-2">
+                @csrf
+                <button type="submit"
+                    class="w-full text-left text-sm text-red-600 hover:underline">
+                    Log Out
+                </button>
+            </form>
+        </div>
+    </div>
+
 </nav>

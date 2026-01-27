@@ -1,3 +1,26 @@
+@php
+    function sortLink($label, $field) {
+        $direction = request('direction') === 'asc' ? 'desc' : 'asc';
+
+        if (request('sort') === $field) {
+            $direction = request('direction') === 'asc' ? 'desc' : 'asc';
+        }
+
+        $url = request()->fullUrlWithQuery([
+            'sort' => $field,
+            'direction' => $direction
+        ]);
+
+        $icon = '';
+        if (request('sort') === $field) {
+            $icon = request('direction') === 'asc' ? '▲' : '▼';
+        }
+
+        return '<a href="'.$url.'" class="flex items-center gap-1 hover:text-blue-600">'
+                .$label.' <span class="text-xs">'.$icon.'</span></a>';
+    }
+@endphp
+
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-2xl text-gray-800 dark:text-gray-200">
@@ -69,10 +92,10 @@
                 <table class="min-w-full text-sm">
                     <thead class="bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200">
                         <tr>
-                            <th class="px-4 py-3 border-b">Nomor Surat</th>
-                            <th class="px-4 py-3 border-b">Judul</th>
-                            <th class="px-4 py-3 border-b">Tanggal</th>
-                            <th class="px-4 py-3 border-b">Tempat</th>
+                            <th class="px-4 py-3 border-b">{!! sortLink('Nomor Surat', 'nomor_surat') !!}</th>
+                            <th class="px-4 py-3 border-b">{!! sortLink('Judul', 'judul') !!}</th>
+                            <th class="px-4 py-3 border-b">{!! sortLink('Tanggal', 'tanggal') !!}</th>
+                            <th class="px-4 py-3 border-b">{!! sortLink('Tempat', 'tempat') !!}</th>
                             <th class="px-4 py-3 border-b text-center">Aksi</th>
                         </tr>
                     </thead>
