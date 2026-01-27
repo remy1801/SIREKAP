@@ -1,87 +1,91 @@
-<div class="space-y-4">
+<div class="space-y-5 text-sm">
 
     {{-- Nama --}}
     <div>
-        <label class="block text-sm font-medium mb-1">
+        <label class="block font-medium text-gray-700 dark:text-gray-300 mb-1">
             Nama
         </label>
         <input type="text"
-               name="nama"
-               value="{{ old('nama', $user->nama ?? '') }}"
-               class="w-full border rounded px-3 py-2 text-sm focus:ring focus:ring-blue-200"
-               required>
+            name="nama"
+            value="{{ old('nama', $user->nama ?? '') }}"
+            class="w-full rounded-md border-gray-300 dark:border-gray-600
+                   bg-white dark:bg-gray-700
+                   text-gray-800 dark:text-gray-100
+                   px-3 py-2
+                   focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            required>
 
         @error('nama')
-            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+            <p class="text-red-600 dark:text-red-400 mt-1">{{ $message }}</p>
         @enderror
     </div>
 
     {{-- NIP --}}
     <div>
-        <label class="block text-sm font-medium mb-1">
+        <label class="block font-medium text-gray-700 dark:text-gray-300 mb-1">
             NIP
         </label>
         <input type="text"
-               name="nip"
-               value="{{ old('nip', $user->nip ?? '') }}"
-               class="w-full border rounded px-3 py-2 text-sm focus:ring focus:ring-blue-200"
-               required>
-
-        @error('nip')
-            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-        @enderror
+            name="nip"
+            value="{{ old('nip', $user->nip ?? '') }}"
+            class="w-full rounded-md border-gray-300 dark:border-gray-600
+                   bg-white dark:bg-gray-700
+                   text-gray-800 dark:text-gray-100
+                   px-3 py-2
+                   focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            required>
     </div>
 
     {{-- Password --}}
     <div>
-        <label class="block text-sm font-medium text-gray-700">Password</label>
-        <input
-            type="password"
+        <label class="block font-medium text-gray-700 dark:text-gray-300 mb-1">
+            Password
+        </label>
+        <input type="password"
             name="password"
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-        >
-        @error('password')
-            <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
-        @enderror
+            class="w-full rounded-md border-gray-300 dark:border-gray-600
+                   bg-white dark:bg-gray-700
+                   text-gray-800 dark:text-gray-100
+                   px-3 py-2">
     </div>
 
     {{-- Konfirmasi Password --}}
     <div>
-        <label class="block text-sm font-medium text-gray-700">
+        <label class="block font-medium text-gray-700 dark:text-gray-300 mb-1">
             Konfirmasi Password
         </label>
-        <input
-            type="password"
+        <input type="password"
             name="password_confirmation"
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-        >
+            class="w-full rounded-md border-gray-300 dark:border-gray-600
+                   bg-white dark:bg-gray-700
+                   text-gray-800 dark:text-gray-100
+                   px-3 py-2">
     </div>
-
 
     {{-- Jabatan --}}
     <div>
-        <label class="block text-sm font-medium mb-1">
+        <label class="block font-medium text-gray-700 dark:text-gray-300 mb-1">
             Jabatan
         </label>
         <input type="text"
-               name="jabatan"
-               value="{{ old('jabatan', $user->jabatan ?? '') }}"
-               class="w-full border rounded px-3 py-2 text-sm focus:ring focus:ring-blue-200"
-               required>
-
-        @error('jabatan')
-            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-        @enderror
+            name="jabatan"
+            value="{{ old('jabatan', $user->jabatan ?? '') }}"
+            class="w-full rounded-md border-gray-300 dark:border-gray-600
+                   bg-white dark:bg-gray-700
+                   text-gray-800 dark:text-gray-100
+                   px-3 py-2">
     </div>
 
     {{-- Role --}}
     <div>
-        <label class="block text-sm font-medium mb-1">
+        <label class="block font-medium text-gray-700 dark:text-gray-300 mb-1">
             Role
         </label>
         <select name="role_id"
-                class="w-full border rounded px-3 py-2 text-sm focus:ring focus:ring-blue-200"
-                required>
+            class="w-full rounded-md border-gray-300 dark:border-gray-600
+                   bg-white dark:bg-gray-700
+                   text-gray-800 dark:text-gray-100
+                   px-3 py-2">
             <option value="">-- Pilih Role --</option>
             @foreach ($roles as $role)
                 <option value="{{ $role->id }}"
@@ -90,22 +94,24 @@
                 </option>
             @endforeach
         </select>
-
-        @error('role_id')
-            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-        @enderror
     </div>
 
     {{-- Tombol --}}
-    <div class="flex justify-end gap-2 pt-4">
+    <div class="flex justify-end gap-2 pt-6 border-t border-gray-200 dark:border-gray-700">
         <a href="{{ route('admin.users.index') }}"
-           class="px-4 py-2 border rounded text-sm">
+           class="px-4 py-2 rounded-md border
+                  border-gray-300 dark:border-gray-600
+                  text-gray-700 dark:text-gray-300
+                  hover:bg-gray-100 dark:hover:bg-gray-700">
             Batal
         </a>
 
         <button type="submit"
-                class="px-4 py-2 bg-blue-600 text-white rounded text-sm hover:bg-blue-700">
+            class="px-4 py-2 rounded-md
+                   bg-blue-600 text-white
+                   hover:bg-blue-700">
             {{ $button }}
         </button>
     </div>
+
 </div>
